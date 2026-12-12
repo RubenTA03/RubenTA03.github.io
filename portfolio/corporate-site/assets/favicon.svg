@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Faroluz IT</title>
+  <circle cx="16" cy="16" r="16" fill="#0e2a47"/>
+  <polygon points="18,10.5 29,8 29,15" fill="#f3b25a" opacity="0.85"/>
+  <polygon points="13,9 16,6 19,9" fill="#f6f3ec"/>
+  <rect x="13.5" y="9" width="5" height="3" fill="#f3b25a"/>
+  <polygon points="13,12 19,12 21,26 11,26" fill="#f6f3ec"/>
+  <polygon points="12.3,17 19.7,17 20.1,20 11.9,20" fill="#e8952a"/>
+  <rect x="9" y="26" width="14" height="2" rx="1" fill="#f6f3ec"/>
+</svg>

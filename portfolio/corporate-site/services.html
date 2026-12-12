@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="js/boot.js"></script>
+<meta name="theme-color" content="#0e2a47">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&amp;display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/main.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Faroluz IT (fictional)">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image:alt" content="Faroluz IT logo: a lighthouse on a dark blue background">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /@head -->
+<title data-i18n="meta.svc.title">Services and pricing — Faroluz IT</title>
+<meta name="description" data-i18n-attr="content:meta.svc.desc" content="Helpdesk, cloud, cybersecurity and networks for small businesses. Transparent per-user pricing with monthly or annual billing.">
+<meta property="og:title" data-i18n-attr="content:meta.svc.title" content="Services and pricing — Faroluz IT">
+<meta property="og:description" data-i18n-attr="content:meta.svc.desc" content="Helpdesk, cloud, cybersecurity and networks for small businesses. Transparent per-user pricing with monthly or annual billing.">
+</head>
+<body data-page="services">
+<div class="scroll-sentinel" data-scroll-sentinel></div>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+<!-- @header -->
+<div class="demo-bar" role="note">
+  <div class="container">
+    <p data-i18n-html="demo.bar"><strong>Portfolio demo.</strong> Faroluz IT is fictional: every name, price and figure is invented. <span class="demo-bar__try">Try the ES/EN switch, the dark theme, the pricing toggle, the case-study filters and the contact form (it sends nothing). </span>No login needed.</p>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="index.html">
+      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#logo"></use></svg>
+      <span>Faroluz<span> IT</span></span>
+    </a>
+    <nav class="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Main">
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav-list">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Menu</span>
+      </button>
+      <ul class="site-nav__list" id="site-nav-list">
+        <li><a href="index.html" data-page="home" data-i18n="nav.home">Home</a></li>
+        <li><a href="services.html" data-page="services" aria-current="page" data-i18n="nav.services">Services</a></li>
+        <li><a href="about.html" data-page="about" data-i18n="nav.about">About</a></li>
+        <li><a href="case-studies.html" data-page="cases" data-i18n="nav.cases">Case studies</a></li>
+        <li><a href="contact.html" data-page="contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-lang-toggle>
+        <span aria-hidden="true" data-i18n="lang.btn">ES</span>
+        <span class="visually-hidden" data-i18n="lang.label">Ver la web en español</span>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <svg class="icon-sun" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-sun"></use></svg>
+        <svg class="icon-moon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-moon"></use></svg>
+        <span class="visually-hidden" data-i18n="theme.label">Dark theme</span>
+      </button>
+      <a class="btn btn--amber header-cta" href="contact.html" data-i18n="nav.cta">Free IT audit</a>
+    </div>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="main" tabindex="-1">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container stack">
+      <p class="eyebrow" data-i18n="svc.hero.eyebrow">Services</p>
+      <h1 id="page-title" data-i18n-html="svc.hero.title">Pick what you need. <em>We handle the rest.</em></h1>
+      <p class="lead" data-i18n="svc.hero.lead">Four service areas, one team and one point of contact. Every plan includes documentation of your setup, so you are never locked in.</p>
+    </div>
+    <svg class="page-hero__mark" aria-hidden="true" focusable="false" viewBox="0 0 120 140"><use href="assets/icons.svg#i-lighthouse"></use></svg>
+  </section>
+
+  <!-- ===== Service areas: tabs ===== -->
+  <section class="section" aria-labelledby="areas-title">
+    <div class="container">
+      <h2 id="areas-title" class="visually-hidden" data-i18n="svc.tabs.label">Service areas</h2>
+      <div class="tabs" data-tabs>
+        <div class="tabs__list" role="tablist" data-i18n-attr="aria-label:svc.tabs.label" aria-label="Service areas">
+          <button class="tab" type="button" role="tab" id="tab-helpdesk" aria-controls="panel-helpdesk" aria-selected="true" data-i18n="svc.tab.1">Helpdesk</button>
+          <button class="tab" type="button" role="tab" id="tab-cloud" aria-controls="panel-cloud" aria-selected="false" tabindex="-1" data-i18n="svc.tab.2">Cloud</button>
+          <button class="tab" type="button" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1" data-i18n="svc.tab.3">Security</button>
+          <button class="tab" type="button" role="tab" id="tab-networks" aria-controls="panel-networks" aria-selected="false" tabindex="-1" data-i18n="svc.tab.4">Networks</button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-helpdesk" aria-labelledby="tab-helpdesk" tabindex="0">
+          <div class="split split--top">
+            <div class="stack stack--l">
+              <h3 data-i18n="svc.p1.title">A helpdesk that picks up</h3>
+              <p class="muted" data-i18n="svc.p1.text">Your team reaches a technician who already knows your setup. Most issues are fixed remotely while you are still on the line.</p>
+              <ul class="checklist">
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p1.l1">Chat, phone and email support in Spanish and English</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p1.l2">Remote fixes, laptop setup and user onboarding</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p1.l3">On-site visits for hardware and office moves</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p1.l4">Monthly report with tickets, times and trends</span></li>
+              </ul>
+              <p class="sla"><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="assets/icons.svg#i-clock"></use></svg><span data-i18n="svc.p1.sla">Typical first response: under 15 minutes</span></p>
+            </div>
+            <div class="panel-art"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-headset"></use></svg></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-cloud" aria-labelledby="tab-cloud" tabindex="0">
+          <div class="split split--top">
+            <div class="stack stack--l">
+              <h3 data-i18n="svc.p2.title">Cloud that stays tidy</h3>
+              <p class="muted" data-i18n="svc.p2.text">We migrate, organise and protect your email, files and business apps, and we test restoring backups every month.</p>
+              <ul class="checklist">
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p2.l1">Email and shared-drive migrations without downtime</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p2.l2">Licence management, so you only pay for what you use</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p2.l3">Daily backups with monthly restore tests</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p2.l4">Permissions reviewed when people join or leave</span></li>
+              </ul>
+              <p class="sla"><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="assets/icons.svg#i-clock"></use></svg><span data-i18n="svc.p2.sla">Restore of a deleted file: same business day</span></p>
+            </div>
+            <div class="panel-art"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-cloud"></use></svg></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-security" aria-labelledby="tab-security" tabindex="0">
+          <div class="split split--top">
+            <div class="stack stack--l">
+              <h3 data-i18n="svc.p3.title">Security without the drama</h3>
+              <p class="muted" data-i18n="svc.p3.text">Most attacks on small businesses are simple. Basic hygiene, done every single week, stops nearly all of them.</p>
+              <ul class="checklist">
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p3.l1">Automatic patching of computers and servers</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p3.l2">Endpoint protection and alert monitoring</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p3.l3">Multi-factor login and password manager rollout</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p3.l4">Short phishing training every quarter</span></li>
+              </ul>
+              <p class="sla"><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="assets/icons.svg#i-clock"></use></svg><span data-i18n="svc.p3.sla">Critical security patches: within 48 hours</span></p>
+            </div>
+            <div class="panel-art"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-shield"></use></svg></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-networks" aria-labelledby="tab-networks" tabindex="0">
+          <div class="split split--top">
+            <div class="stack stack--l">
+              <h3 data-i18n="svc.p4.title">Networks you can forget about</h3>
+              <p class="muted" data-i18n="svc.p4.text">Fast, segmented Wi-Fi and cabling for offices, shops and clinics, with guests kept apart from your business devices.</p>
+              <ul class="checklist">
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p4.l1">Site survey and network design</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p4.l2">Separate networks for staff, guests and devices</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p4.l3">VPN and secure remote access</span></li>
+                <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.p4.l4">24/7 monitoring with automatic alerts</span></li>
+              </ul>
+              <p class="sla"><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="assets/icons.svg#i-clock"></use></svg><span data-i18n="svc.p4.sla">Outage detection: under 5 minutes</span></p>
+            </div>
+            <div class="panel-art"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-wifi"></use></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Pricing ===== -->
+  <section class="section section--tint" id="pricing" aria-labelledby="pricing-title" data-pricing>
+    <div class="container">
+      <header class="section-head section-head--center stack">
+        <p class="eyebrow" data-i18n="svc.price.eyebrow">Pricing</p>
+        <h2 id="pricing-title" data-i18n="svc.price.title">Simple per-user pricing</h2>
+        <p class="lead" style="margin-inline: auto" data-i18n="svc.price.lead">Prices per user and month, VAT not included. Switch to annual billing to save 15%.</p>
+        <p>
+          <button class="billing-switch" type="button" role="switch" aria-checked="false" data-pricing-toggle>
+            <span data-i18n="svc.price.toggle">Annual billing</span>
+            <span class="switch" aria-hidden="true"></span>
+            <span class="save-badge" data-i18n="svc.price.save">save 15%</span>
+          </button>
+        </p>
+        <p class="visually-hidden" role="status" data-pricing-live></p>
+      </header>
+
+      <ul class="plans" role="list">
+        <li class="card plan" data-plan data-monthly="29" data-annual="25">
+          <h3 data-i18n="svc.plan.1.name">Essential</h3>
+          <p data-i18n="svc.plan.1.desc">For small teams that need a reliable helpdesk.</p>
+          <p class="plan__price"><span class="plan__amount num" data-price>€29</span> <span class="plan__per" data-i18n="svc.price.per">per user / month</span></p>
+          <p class="plan__billing" data-billing data-i18n="svc.price.billedM">Billed monthly. Cancel any time.</p>
+          <ul class="checklist">
+            <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.plan.f.helpdesk">Remote helpdesk</span></li>
+            <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.plan.f.patch">Automatic patching</span></li>
+          </ul>
+          <a class="btn btn--ghost" href="contact.html?plan=essential" data-i18n="svc.plan.cta">Ask about this plan</a>
+        </li>
+        <li class="card plan plan--featured" data-plan data-monthly="49" data-annual="42">
+          <p class="plan__badge" data-i18n="svc.price.popular">Most popular</p>
+          <h3 data-i18n="svc.plan.2.name">Care</h3>
+          <p data-i18n="svc.plan.2.desc">Full support, backups and on-site visits.</p>
+          <p class="plan__price"><span class="plan__amount num" data-price>€49</span> <span class="plan__per" data-i18n="svc.price.per">per user / month</span></p>
+          <p class="plan__billing" data-billing data-i18n="svc.price.billedM">Billed monthly. Cancel any time.</p>
+          <ul class="checklist">
+            <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.plan.f.all">Everything in the previous plan</span></li>
+            <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.plan.f.backup">Daily tested backups</span></li>
+            <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.plan.f.onsite">Two on-site visits per month</span></li>
+            <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.plan.f.247">24/7 emergency line</span></li>
+          </ul>
+          <a class="btn" href="contact.html?plan=care" data-i18n="svc.plan.cta">Ask about this plan</a>
+        </li>
+        <li class="card plan" data-plan data-monthly="79" data-annual="67">
+          <h3 data-i18n="svc.plan.3.name">Shield</h3>
+          <p data-i18n="svc.plan.3.desc">For regulated data and zero tolerance to downtime.</p>
+          <p class="plan__price"><span class="plan__amount num" data-price>€79</span> <span class="plan__per" data-i18n="svc.price.per">per user / month</span></p>
+          <p class="plan__billing" data-billing data-i18n="svc.price.billedM">Billed monthly. Cancel any time.</p>
+          <ul class="checklist">
+            <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.plan.f.all">Everything in the previous plan</span></li>
+            <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.plan.f.soc">24/7 security monitoring</span></li>
+            <li><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span data-i18n="svc.plan.f.manager">Dedicated account manager</span></li>
+          </ul>
+          <a class="btn btn--ghost" href="contact.html?plan=shield" data-i18n="svc.plan.cta">Ask about this plan</a>
+        </li>
+      </ul>
+
+      <h3 class="mt-2xl" id="compare-title" data-i18n="svc.cmp.title">Compare plans</h3>
+      <div class="table-wrap mt-l" role="region" tabindex="0" data-i18n-attr="aria-label:svc.cmp.scroll" aria-label="Plan comparison table, scrollable">
+        <table class="compare">
+          <caption data-i18n="svc.cmp.caption">Feature comparison of the Essential, Care and Shield plans</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="svc.cmp.feature">Feature</th>
+              <th scope="col" data-i18n="svc.plan.1.name">Essential</th>
+              <th scope="col" data-i18n="svc.plan.2.name">Care</th>
+              <th scope="col" data-i18n="svc.plan.3.name">Shield</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="svc.cmp.r1">First response time</th>
+              <td data-i18n="svc.cmp.v.4h">4 hours</td><td data-i18n="svc.cmp.v.1h">1 hour</td><td data-i18n="svc.cmp.v.15m">15 minutes</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="svc.cmp.r2">Support hours</th>
+              <td data-i18n="svc.cmp.v.office">Business hours</td><td data-i18n="svc.cmp.v.247">24/7</td><td data-i18n="svc.cmp.v.247">24/7</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="svc.cmp.r3">On-site visits</th>
+              <td data-i18n="svc.cmp.v.paid">Billed separately</td><td data-i18n="svc.cmp.v.two">2 per month</td><td data-i18n="svc.cmp.v.unlimited">Unlimited</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="svc.cmp.r4">Backups</th>
+              <td class="no"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-x"></use></svg><span class="visually-hidden" data-i18n="svc.cmp.no">Not included</span></td>
+              <td data-i18n="svc.cmp.v.daily">Daily</td><td data-i18n="svc.cmp.v.hourly">Hourly, off-site copy</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="svc.cmp.r5">Security monitoring</th>
+              <td class="no"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-x"></use></svg><span class="visually-hidden" data-i18n="svc.cmp.no">Not included</span></td>
+              <td data-i18n="svc.cmp.v.basic">Business hours</td><td data-i18n="svc.cmp.v.247">24/7</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="svc.cmp.r6">Dedicated account manager</th>
+              <td class="no"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-x"></use></svg><span class="visually-hidden" data-i18n="svc.cmp.no">Not included</span></td>
+              <td class="no"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-x"></use></svg><span class="visually-hidden" data-i18n="svc.cmp.no">Not included</span></td>
+              <td class="yes"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><span class="visually-hidden" data-i18n="svc.cmp.yes">Included</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ: accordion ===== -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container container--narrow">
+      <header class="section-head stack">
+        <p class="eyebrow" data-i18n="svc.faq.eyebrow">FAQ</p>
+        <h2 id="faq-title" data-i18n="svc.faq.title">Questions we hear every week</h2>
+      </header>
+      <div class="accordion" data-accordion>
+        <div class="accordion__item">
+          <h3><button class="accordion__trigger" type="button" id="faq-1-btn" aria-expanded="true" aria-controls="faq-1" data-accordion-trigger><span data-i18n="svc.faq.1.q">Is there a minimum contract?</span><span class="accordion__icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion__panel" id="faq-1" role="region" aria-labelledby="faq-1-btn"><div><p data-i18n="svc.faq.1.a">No. Monthly plans can be cancelled with 30 days’ notice. Annual plans are paid upfront and get a 15% discount.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3><button class="accordion__trigger" type="button" id="faq-2-btn" aria-expanded="false" aria-controls="faq-2" data-accordion-trigger><span data-i18n="svc.faq.2.q">We already have an IT person. Does this still make sense?</span><span class="accordion__icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion__panel" id="faq-2" role="region" aria-labelledby="faq-2-btn"><div><p data-i18n="svc.faq.2.a">Often, yes. We can cover holidays, monitoring and security while your colleague focuses on projects. We call it co-managed IT.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3><button class="accordion__trigger" type="button" id="faq-3-btn" aria-expanded="false" aria-controls="faq-3" data-accordion-trigger><span data-i18n="svc.faq.3.q">What happens with our data if we leave?</span><span class="accordion__icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion__panel" id="faq-3" role="region" aria-labelledby="faq-3-btn"><div><p data-i18n="svc.faq.3.a">It is yours. We hand over all documentation, passwords and admin access in a single handover meeting.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3><button class="accordion__trigger" type="button" id="faq-4-btn" aria-expanded="false" aria-controls="faq-4" data-accordion-trigger><span data-i18n="svc.faq.4.q">Do you support Mac and Linux?</span><span class="accordion__icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion__panel" id="faq-4" role="region" aria-labelledby="faq-4-btn"><div><p data-i18n="svc.faq.4.a">Yes. We support Windows, macOS and the most common Linux desktops, plus iOS and Android phones.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3><button class="accordion__trigger" type="button" id="faq-5-btn" aria-expanded="false" aria-controls="faq-5" data-accordion-trigger><span data-i18n="svc.faq.5.q">How fast can you start?</span><span class="accordion__icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion__panel" id="faq-5" role="region" aria-labelledby="faq-5-btn"><div><p data-i18n="svc.faq.5.a">Usually within two weeks of the audit. Emergencies, like a ransomware incident, are handled the same day.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div class="stack">
+          <h2 id="cta-title" data-i18n="home.cta.title">Not sure where to start?</h2>
+          <p data-i18n="home.cta.text">A free 45-minute audit shows exactly what is at risk and what it would cost to fix it.</p>
+        </div>
+        <a class="btn" href="contact.html">
+          <span data-i18n="home.cta.btn">Book the audit</span>
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow"></use></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#logo"></use></svg>
+          <span>Faroluz<span> IT</span></span>
+        </a>
+        <p data-i18n="footer.tagline">Managed IT for small teams that cannot afford to stop.</p>
+      </div>
+      <nav aria-labelledby="footer-site-title">
+        <h2 id="footer-site-title" data-i18n="footer.site">Site</h2>
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="services.html" data-i18n="nav.services">Services</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="case-studies.html" data-i18n="nav.cases">Case studies</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 data-i18n="footer.contact">Contact</h2>
+        <ul>
+          <li><a href="mailto:hola@faroluz.example">hola@faroluz.example</a></li>
+          <li><p data-i18n="footer.hours">Mon–Fri, 8:00–19:00 (CET)</p></li>
+          <li><p data-i18n="footer.emergency">24/7 emergency line on Care and Shield plans</p></li>
+          <li><p data-i18n="footer.where">Remote-first team, on-site visits within the metro area</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="fictional-note" data-i18n-html="footer.fictional">Fictional company — <a href="../">portfolio project by Rubén Tercero</a>. Names, figures and testimonials are invented.</p>
+      <p data-i18n="footer.storage">No cookies or trackers: only your theme and language are saved in your browser.</p>
+    </div>
+  </div>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<!-- @head -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="js/boot.js"></script>
+<meta name="theme-color" content="#0e2a47">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&amp;display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/main.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Faroluz IT (fictional)">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image:alt" content="Faroluz IT logo: a lighthouse on a dark blue background">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /@head -->
+<title data-i18n="meta.cases.title">Case studies — Faroluz IT</title>
+<meta name="description" data-i18n-attr="content:meta.cases.desc" content="How Faroluz IT helped shops, clinics, law firms and hotels reduce downtime, costs and security risks.">
+<meta property="og:title" data-i18n-attr="content:meta.cases.title" content="Case studies — Faroluz IT">
+<meta property="og:description" data-i18n-attr="content:meta.cases.desc" content="How Faroluz IT helped shops, clinics, law firms and hotels reduce downtime, costs and security risks.">
+</head>
+<body data-page="cases">
+<div class="scroll-sentinel" data-scroll-sentinel></div>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+<!-- @header -->
+<div class="demo-bar" role="note">
+  <div class="container">
+    <p data-i18n-html="demo.bar"><strong>Portfolio demo.</strong> Faroluz IT is fictional: every name, price and figure is invented. <span class="demo-bar__try">Try the ES/EN switch, the dark theme, the pricing toggle, the case-study filters and the contact form (it sends nothing). </span>No login needed.</p>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="index.html">
+      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#logo"></use></svg>
+      <span>Faroluz<span> IT</span></span>
+    </a>
+    <nav class="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Main">
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav-list">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Menu</span>
+      </button>
+      <ul class="site-nav__list" id="site-nav-list">
+        <li><a href="index.html" data-page="home" data-i18n="nav.home">Home</a></li>
+        <li><a href="services.html" data-page="services" data-i18n="nav.services">Services</a></li>
+        <li><a href="about.html" data-page="about" data-i18n="nav.about">About</a></li>
+        <li><a href="case-studies.html" data-page="cases" aria-current="page" data-i18n="nav.cases">Case studies</a></li>
+        <li><a href="contact.html" data-page="contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-lang-toggle>
+        <span aria-hidden="true" data-i18n="lang.btn">ES</span>
+        <span class="visually-hidden" data-i18n="lang.label">Ver la web en español</span>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <svg class="icon-sun" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-sun"></use></svg>
+        <svg class="icon-moon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-moon"></use></svg>
+        <span class="visually-hidden" data-i18n="theme.label">Dark theme</span>
+      </button>
+      <a class="btn btn--amber header-cta" href="contact.html" data-i18n="nav.cta">Free IT audit</a>
+    </div>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="main" tabindex="-1">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container stack">
+      <p class="eyebrow" data-i18n="cases.hero.eyebrow">Case studies</p>
+      <h1 id="page-title" data-i18n-html="cases.hero.title">Small businesses, <em>measurable results.</em></h1>
+      <p class="lead" data-i18n="cases.hero.lead">Six projects, filtered by sector. Every figure is measured against the situation before we started.</p>
+    </div>
+    <svg class="page-hero__mark" aria-hidden="true" focusable="false" viewBox="0 0 120 140"><use href="assets/icons.svg#i-lighthouse"></use></svg>
+  </section>
+
+  <section class="section" aria-labelledby="cases-title">
+    <div class="container">
+      <h2 id="cases-title" class="visually-hidden" data-i18n="cases.hero.eyebrow">Case studies</h2>
+
+      <!-- Hidden until JS runs: without JS all cards are simply shown. -->
+      <div class="filters cluster" role="group" data-i18n-attr="aria-label:cases.filter.label" data-filter="case-list" hidden aria-label="Filter by sector">
+        <button class="chip" type="button" aria-pressed="true" data-filter-value="all" data-i18n="cases.f.all">All</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter-value="retail" data-i18n="cases.f.retail">Retail</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter-value="health" data-i18n="cases.f.health">Health</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter-value="legal" data-i18n="cases.f.legal">Legal</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter-value="hospitality" data-i18n="cases.f.hospitality">Hospitality</button>
+      </div>
+      <p class="filter-status" role="status" data-filter-status></p>
+
+      <ul class="grid-auto cases" id="case-list" role="list">
+        <li data-sector="retail">
+          <article class="card case">
+            <p class="case__tag" data-i18n="cases.f.retail">Retail</p>
+            <h3 data-i18n="cases.c1.title">A bakery chain that stopped losing Monday mornings</h3>
+            <p data-i18n="cases.c1.text">Card terminals in seven shops dropped every weekend update. We moved them to a separate network and scheduled the updates.</p>
+            <p class="case__metric"><strong class="num">−80%</strong> <span data-i18n="cases.c1.metric">less checkout downtime</span></p>
+          </article>
+        </li>
+        <li data-sector="health">
+          <article class="card case">
+            <p class="case__tag" data-i18n="cases.f.health">Health</p>
+            <h3 data-i18n="cases.c2.title">Backups a dental clinic can actually restore</h3>
+            <p data-i18n="cases.c2.text">Patient records lived on one disk under a desk. Now they are encrypted, copied off-site every hour and restored monthly as a drill.</p>
+            <p class="case__metric"><strong class="num">15 min</strong> <span data-i18n="cases.c2.metric">to restore the patient database</span></p>
+          </article>
+        </li>
+        <li data-sector="legal">
+          <article class="card case">
+            <p class="case__tag" data-i18n="cases.f.legal">Legal</p>
+            <h3 data-i18n="cases.c3.title">A law firm that stopped clicking the wrong link</h3>
+            <p data-i18n="cases.c3.text">After a near miss, we rolled out multi-factor login, email filtering and short quarterly training for twenty-two people.</p>
+            <p class="case__metric"><strong class="num">0</strong> <span data-i18n="cases.c3.metric">successful phishing attempts in 18 months</span></p>
+          </article>
+        </li>
+        <li data-sector="hospitality">
+          <article class="card case">
+            <p class="case__tag" data-i18n="cases.f.hospitality">Hospitality</p>
+            <h3 data-i18n="cases.c4.title">Hotel Wi-Fi guests stopped complaining about</h3>
+            <p data-i18n="cases.c4.text">A 40-room hotel had one router for guests, staff and the booking system. We redesigned the network floor by floor.</p>
+            <p class="case__metric"><strong class="num" data-i18n="cases.c4.value">4.7/5</strong> <span data-i18n="cases.c4.metric">guest rating for Wi-Fi, up from 3.1</span></p>
+          </article>
+        </li>
+        <li data-sector="retail">
+          <article class="card case">
+            <p class="case__tag" data-i18n="cases.f.retail">Retail</p>
+            <h3 data-i18n="cases.c5.title">An online shop that moved its warehouse to the cloud</h3>
+            <p data-i18n="cases.c5.text">An ageing server ran the stock system. We migrated it to the cloud and cut licences nobody was using.</p>
+            <p class="case__metric"><strong class="num">−35%</strong> <span data-i18n="cases.c5.metric">yearly IT spend</span></p>
+          </article>
+        </li>
+        <li data-sector="health">
+          <article class="card case">
+            <p class="case__tag" data-i18n="cases.f.health">Health</p>
+            <h3 data-i18n="cases.c6.title">Three physiotherapy centres, one network</h3>
+            <p data-i18n="cases.c6.text">Each centre had its own setup and passwords. We unified accounts, booking and files under one secure network.</p>
+            <p class="case__metric"><strong class="num">3</strong> <span data-i18n="cases.c6.metric">sites on one managed network</span></p>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section cta-section" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div class="stack">
+          <h2 id="cta-title" data-i18n="cases.cta.title">Want results like these?</h2>
+          <p data-i18n="cases.cta.text">Tell us about your business. The first audit is free.</p>
+        </div>
+        <a class="btn" href="contact.html">
+          <span data-i18n="home.cta.btn">Book the audit</span>
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow"></use></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#logo"></use></svg>
+          <span>Faroluz<span> IT</span></span>
+        </a>
+        <p data-i18n="footer.tagline">Managed IT for small teams that cannot afford to stop.</p>
+      </div>
+      <nav aria-labelledby="footer-site-title">
+        <h2 id="footer-site-title" data-i18n="footer.site">Site</h2>
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="services.html" data-i18n="nav.services">Services</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="case-studies.html" data-i18n="nav.cases">Case studies</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 data-i18n="footer.contact">Contact</h2>
+        <ul>
+          <li><a href="mailto:hola@faroluz.example">hola@faroluz.example</a></li>
+          <li><p data-i18n="footer.hours">Mon–Fri, 8:00–19:00 (CET)</p></li>
+          <li><p data-i18n="footer.emergency">24/7 emergency line on Care and Shield plans</p></li>
+          <li><p data-i18n="footer.where">Remote-first team, on-site visits within the metro area</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="fictional-note" data-i18n-html="footer.fictional">Fictional company — <a href="../">portfolio project by Rubén Tercero</a>. Names, figures and testimonials are invented.</p>
+      <p data-i18n="footer.storage">No cookies or trackers: only your theme and language are saved in your browser.</p>
+    </div>
+  </div>
+</footer>
+<!-- /@footer -->
+</body>
+</html>

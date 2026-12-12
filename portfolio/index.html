@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rubén Tercero · Portfolio</title>
+<meta name="description" content="Portfolio de Rubén Tercero Alcázar: proyectos de práctica con React, Node.js, Java, Python y JavaScript. Demos que funcionan en el navegador con datos ficticios.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rubén Tercero · Portfolio">
+<meta property="og:description" content="Proyectos de práctica con React, Node.js, Java, Python y JavaScript. Demos en el navegador con datos ficticios.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://rubenta03.github.io/portfolio/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://rubenta03.github.io/portfolio/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #121110; --bg2: #1a1917; --ink: #f3efe6; --muted: #a39e93; --line: #2a2825;
+    --accent: #f5c400; --accent-ink: #121110;
+    color-scheme: dark;
+    --display: "Sora", "Segoe UI", Arial, sans-serif;
+    --body: "Manrope", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding-inline: clamp(20px, 3vw, 44px); }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 14px; }
+
+  /* idioma: se muestra solo el que toca */
+  html[data-lang="es"] body [lang="en"], html[data-lang="en"] body [lang="es"] { display: none; }
+
+  /* barra de arriba */
+  .bar { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; font-size: 15px; }
+  .bar a { text-decoration: none; color: var(--muted); }
+  .bar a:hover { color: var(--ink); }
+  .langs { display: flex; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .langs button { font: inherit; font-size: 13px; font-weight: 600; border: 0; border-radius: 999px; padding: 5px 12px; min-width: 44px; min-height: 40px; background: transparent; color: var(--muted); cursor: pointer; }
+  html[data-lang="es"] .langs [data-set="es"], html[data-lang="en"] .langs [data-set="en"] { background: var(--accent); color: var(--accent-ink); }
+
+  /* portada */
+  .hero { padding-block: clamp(40px, 8vh, 90px) clamp(40px, 7vh, 72px); }
+  .hero h1 { font-size: clamp(42px, 7.6vw, 88px); line-height: .95; font-weight: 800; }
+  .hero h1 span { color: var(--accent); }
+  .hero .tag { font-family: var(--display); font-size: clamp(18px, 2.3vw, 24px); font-weight: 500; line-height: 1.4; margin: 20px 0 0; max-width: 40ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  button.btn { border: 0; cursor: pointer; } button.btn.ghost { background: transparent; border: 1px solid var(--line); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 13px 22px; font-weight: 700; font-family: var(--display); font-size: 15px; text-decoration: none; transition: transform .2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { color: var(--ink); border: 1px solid var(--line); }
+  :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  section { padding-block: clamp(40px, 7vh, 80px); border-top: 1px solid var(--line); }
+  section .wrap > h2 { font-size: clamp(30px, 5vw, 54px); line-height: 1.05; font-weight: 800; max-width: 20ch; }
+  section .wrap > h2 em { font-style: normal; color: var(--accent); }
+
+  /* proyecto destacado */
+  .feature { background: var(--bg2); border: 1px solid var(--line); border-radius: 28px; margin-top: 32px; display: grid; grid-template-columns: 1fr 1.1fr; overflow: hidden; }
+  .feature .text { padding: clamp(24px, 4vw, 44px); }
+  .feature h3 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; }
+  .feature p { margin: 14px 0 0; color: var(--ink); }
+  .feature ul { margin: 14px 0 0; padding-left: 20px; }
+  .feature li { margin-bottom: 6px; }
+  .feature li::marker { color: var(--accent); }
+  .shot { position: relative; min-height: 340px; border-left: 1px solid var(--line); overflow: hidden; background: #f4f6fa; display: block; }
+  .shot iframe { position: absolute; top: 0; left: 0; width: 1000px; height: calc(100% / var(--k, .55)); border: 0; transform-origin: 0 0; transform: scale(var(--k, .55)); pointer-events: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .tag-chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
+  .links a { color: var(--accent); font-weight: 700; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
+  .links { gap: 4px 18px; }
+  /* aparición suave al entrar en pantalla (solo con JS y sin reduced-motion) */
+  .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .js .rv.in { opacity: 1; transform: none; }
+  .card, .feature { transition: border-color .25s ease; }
+  .card:hover, .feature:hover { border-color: #4a463f; }
+  @media (max-width: 800px) { .feature { grid-template-columns: 1fr; } .shot { border-left: 0; border-top: 1px solid var(--line); min-height: 260px; } }
+
+  .intro { margin: 18px 0 0; max-width: 62ch; color: var(--muted); }
+  .kind { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 10px; }
+  .kind b { color: var(--accent); font-weight: 700; margin-right: 6px; }
+  .contact-line { margin: 22px 0 0; color: var(--muted); font-size: 15px; }
+  .contact-line a { text-underline-offset: 4px; }
+  .note { margin: 12px 0 0; max-width: 62ch; font-size: 15px; border-left: 3px solid var(--accent); padding-left: 14px; }
+  .code-link[hidden] { display: none; }
+  .sub { display: block; font-family: var(--body); font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+
+  /* resto de proyectos */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+  .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; display: flex; flex-direction: column; overflow: hidden; }
+  .card .body { padding: clamp(20px, 3vw, 26px); display: flex; flex-direction: column; flex: 1; }
+  .card h3 { font-size: 21px; font-weight: 700; }
+  .card p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+  .card .links { margin-top: auto; padding-top: 20px; }
+  .thumb { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: #0f1117; }
+  .thumb img, .gal img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .35s ease; }
+  .thumb:hover img, .gal a:hover img { transform: scale(1.03); }
+
+  /* tarjeta ancha con capturas */
+  .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.15fr; }
+  .gal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: clamp(14px, 2.4vw, 22px); border-left: 1px solid var(--line); align-content: center; }
+  .gal a { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0f1117; }
+  .gal a:first-child { grid-column: 1 / -1; }
+  .gal .frame { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+  .gal .cap { display: block; padding: 7px 12px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+  .gal a:hover .cap { color: var(--ink); }
+
+  /* tarjeta extra (web personal) */
+  .card.extra { grid-column: 1 / -1; background: transparent; }
+  .card.extra .body { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; }
+  .card.extra .txt { flex: 1 1 420px; }
+  .card.extra .tags { margin-top: 12px; }
+  .card.extra .links { margin-top: 0; padding-top: 8px; }
+
+  @media (max-width: 860px) {
+    .card.wide { grid-template-columns: 1fr; }
+    .gal { border-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+  /* conocimientos */
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px 40px; margin-top: 32px; }
+  .cols h3 { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+  .cols p { margin: 0 0 6px; }
+  .cols p span:not([lang]) { color: var(--muted); }
+
+  .final { background: var(--accent); color: var(--accent-ink); border: 0; }
+  .final .wrap > h2 { font-size: clamp(34px, 6vw, 72px); max-width: none; }
+  .final .contact-line { color: var(--accent-ink); font-size: 18px; font-weight: 600; }
+  .final .btn.primary { background: var(--accent-ink); color: var(--accent); }
+  .final .btn.ghost { color: var(--accent-ink); border-color: rgba(0,0,0,.35); }
+  footer { padding-block: 26px; color: var(--muted); font-size: 13px; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .rv { opacity: 1; transform: none; transition: none; } .btn, .thumb img, .gal img { transition: none; } .btn:hover, .thumb:hover img, .gal a:hover img { transform: none; } }
+
+  /* ---- capa interactiva: luz que sigue al ratón, brillo en tarjetas, fondo difuminado ---- */
+  body::before { content: ""; position: fixed; inset: -10vmax; z-index: -1; pointer-events: none; filter: blur(70px);
+    background: radial-gradient(34vmax 30vmax at 12% 8%, rgba(245,196,0,.13), transparent 62%), radial-gradient(30vmax 28vmax at 92% 46%, rgba(245,196,0,.08), transparent 62%), radial-gradient(36vmax 30vmax at 28% 96%, rgba(245,150,0,.07), transparent 62%);
+    animation: deriva 26s ease-in-out infinite alternate; }
+  @keyframes deriva { to { transform: translate3d(3vmax, -2vmax, 0) scale(1.08); } }
+  .hero { position: relative; --hx: 78%; --hy: 34%; }
+  .hero::before { content: ""; position: absolute; inset: -30px 0; z-index: 0; pointer-events: none; border-radius: 40px;
+    background: radial-gradient(520px circle at var(--hx) var(--hy), rgba(245,196,0,.20), rgba(245,196,0,.06) 38%, transparent 66%); }
+  .hero > * { position: relative; z-index: 1; }
+  .card, .feature, .cols > div, .tile { position: relative; --mx: 50%; --my: 50%; transition: border-color .35s ease, box-shadow .35s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
+  .card::after, .feature::after, .cols > div::after, .tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s ease; z-index: 2;
+    background: radial-gradient(380px circle at var(--mx) var(--my), rgba(245,196,0,.16), rgba(245,196,0,.04) 42%, transparent 64%); }
+  .card:hover, .feature:hover, .cols > div:hover, .tile:hover { border-color: rgba(245,196,0,.75); box-shadow: 0 0 0 1px rgba(245,196,0,.28), 0 22px 60px -26px rgba(245,196,0,.45); }
+  .card:hover::after, .feature:hover::after, .cols > div:hover::after, .tile:hover::after { opacity: 1; }
+  .cols { gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols > div { background: var(--bg2); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; }
+  @media (max-width: 900px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .cols { grid-template-columns: 1fr; } }
+  .js .card.rv, .js .feature.rv, .js .cols > div.rv { transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease; }
+  /* índice rápido: cuatro por fila */
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+  .tile { display: flex; flex-direction: column; background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--ink); }
+  .tile:hover { transform: translateY(-4px); }
+  .tile .pic { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0f1117; border-bottom: 1px solid var(--line); }
+  .tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .tile:hover img { transform: scale(1.05); }
+  .tile .cap { padding: 12px 14px 14px; }
+  .tile b { display: block; font-family: var(--display); font-size: 15px; font-weight: 700; }
+  .tile small { display: block; margin-top: 3px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* desplegable de contacto */
+  .fold { margin-top: 22px; max-width: 520px; }
+  .fold-btn { font: inherit; font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: border-color .3s ease, color .3s ease; }
+  .fold-btn:hover, .fold-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+  .fold-btn i { width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .fold-btn[aria-expanded="true"] i { transform: rotate(225deg) translate(-2px, -2px); }
+  .fold-box { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1); }
+  .fold-box.open { grid-template-rows: 1fr; }
+  .fold-in { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s .5s; }
+  .fold-box.open .fold-in { visibility: visible; transition-delay: 0s; }
+  .fold-list { margin: 12px 0 0; padding: 6px 18px; list-style: none; background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; }
+  .fold-list li { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
+  .fold-list li:first-child { border-top: 0; }
+  .fold-box.open .fold-list li { opacity: 1; transform: none; }
+  .fold-box.open .fold-list li:nth-child(2) { transition-delay: .08s; } .fold-box.open .fold-list li:nth-child(3) { transition-delay: .16s; }
+  .fold-list span { color: var(--muted); font-size: 14px; }
+  .fold-list a { color: var(--accent); font-weight: 700; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+  @media (prefers-reduced-motion: reduce) { body::before { animation: none; } .card, .feature, .cols > div, .tile, .tile img, .fold-box, .fold-list li, .fold-btn i { transition: none; } .tile:hover, .tile:hover img { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="bar">
+    <a href="https://rubenta03.github.io/"><span lang="es">← Sobre mí y CV</span><span lang="en">← About me &amp; CV</span></a>
+    <div class="langs" role="group" aria-label="Idioma / Language">
+      <button data-set="es">ES</button><button data-set="en">EN</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow"><span lang="es">Portfolio · Desarrollo web y soporte IT</span><span lang="en">Portfolio · Web development &amp; IT support</span></p>
+    <h1>Rubén Tercero<br><span><span lang="es">Proyectos</span><span lang="en">Projects</span></span></h1>
+    <p class="tag">
+      <span lang="es">Técnico de sistemas que programa. Aquí están las cosas que construyo: se pueden probar en el navegador.</span>
+      <span lang="en">Systems technician who codes. These are the things I build: you can try them in the browser.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#proyectos"><span lang="es">Ver proyectos</span><span lang="en">See projects</span></a>
+      <a class="btn ghost" href="https://github.com/RubenTA03" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn ghost js-mail" type="button" data-a="10rellihcabnebur" data-b="moc.liamg"><span lang="es">Escribirme</span><span lang="en">Email me</span></button>
+    </div>
+  </header>
+</div>
+
+<section id="proyectos">
+  <div class="wrap">
+    <p class="eyebrow"><span lang="es">Proyectos</span><span lang="en">Projects</span></p>
+    <h2><span lang="es">Hechos para <em>usarse.</em></span><span lang="en">Built to be <em>used.</em></span></h2>
+    <p class="intro">
+      <span lang="es">Proyectos personales de práctica, hechos para aprender y para enseñar cómo trabajo. Cada uno tiene pruebas automáticas y un README que explica cómo funciona y cómo ejecutarlo. Todos los datos de las demos son inventados.</span>
+      <span lang="en">Personal practice projects, built to learn and to show how I work. Each one has automated tests and a README that explains how it works and how to run it. All demo data is made up.</span>
+    </p>
+    <p class="note">
+      <span lang="es">Las demos funcionan en el navegador con datos ficticios. Los proyectos los he construido con ayuda de IA (Claude Code) como práctica.</span>
+      <span lang="en">The demos run in the browser with fictional data. I built these projects with AI assistance (Claude Code) as practice.</span>
+    </p>
+
+    <div class="tiles">
+      <a class="tile" href="helpdesk/"><span class="pic"><img src="img/helpdesk-panel.png" alt="" loading="lazy"></span><span class="cap"><b>Help Desk Panel</b><small>React · Node.js</small></span></a>
+      <a class="tile" href="network-toolkit/"><span class="pic"><img src="img/network-toolkit.jpg" alt="" loading="lazy"></span><span class="cap"><b>Network Toolkit</b><small>JavaScript</small></span></a>
+      <a class="tile" href="auto-showroom/"><span class="pic"><img src="img/auto-showroom.jpg" alt="" loading="lazy"></span><span class="cap"><b>Auto Showroom</b><small>React · Express</small></span></a>
+      <a class="tile" href="it-asset-inventory/"><span class="pic"><img src="img/dashboard.png" alt="" loading="lazy"></span><span class="cap"><b>IT Asset Inventory</b><small>Java · Maven</small></span></a>
+      <a class="tile" href="service-monitor/"><span class="pic"><img src="img/service-monitor.jpg" alt="" loading="lazy"></span><span class="cap"><b>Service Monitor</b><small>Python · SQLite</small></span></a>
+      <a class="tile" href="booking-desk/"><span class="pic"><img src="img/booking-desk.jpg" alt="" loading="lazy"></span><span class="cap"><b>Booking Desk</b><small>React · Node.js</small></span></a>
+      <a class="tile" href="corporate-site/"><span class="pic"><img src="img/corporate-site.jpg" alt="" loading="lazy"></span><span class="cap"><b>Corporate Site</b><small>HTML · CSS · JS</small></span></a>
+      <a class="tile" href="https://rubenta03.github.io/"><span class="cap" style="margin:auto 0;padding:22px 18px"><b style="font-size:20px"><span lang="es">Web personal y CV →</span><span lang="en">Personal site &amp; CV →</span></b><small>HTML · CSS · JS</small></span></a>
+    </div>
+
+    <article class="feature">
+      <div class="text">
+        <p class="kind"><b>01</b><span lang="es">Full-stack · React + Node.js</span><span lang="en">Full-stack · React + Node.js</span></p>
+        <h3>Help Desk Panel</h3>
+        <p>
+          <span lang="es">Panel de incidencias para el soporte de una oficina pequeña: crear y asignar tickets, vigilar los plazos de SLA, moverlos en un tablero Kanban y ver las métricas en un panel.</span>
+          <span lang="en">Ticket panel for a small office help desk: create and assign tickets, track SLA deadlines, move them across a Kanban board and see the numbers on a dashboard.</span>
+        </p>
+        <ul>
+          <li><span lang="es">Frontend en React: tabla y tablero Kanban (también con teclado), historial de cambios, tema claro y oscuro y versión móvil.</span><span lang="en">React frontend: table and Kanban board (keyboard friendly too), change history, light and dark theme, works on mobile.</span></li>
+          <li><span lang="es">API REST en Node.js sin dependencias, con validación de datos, cabeceras de seguridad y CORS cerrado.</span><span lang="en">REST API in Node.js with no dependencies, input validation, security headers and closed CORS.</span></li>
+          <li><span lang="es">Si no hay servidor, la misma lógica guarda en el navegador: por eso la demo funciona aquí.</span><span lang="en">Without a server, the same logic saves to browser storage, so the demo runs here.</span></li>
+        </ul>
+        <div class="tags"><span class="tag-chip">React</span><span class="tag-chip">JavaScript</span><span class="tag-chip">Node.js</span><span class="tag-chip">REST API</span><span class="tag-chip">CSS</span></div>
+        <div class="links">
+          <a href="helpdesk/"><span lang="es">Probar la demo →</span><span lang="en">Try the demo →</span></a>
+          <a class="code-link" data-repo="helpdesk-panel" hidden target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a>
+        </div>
+      </div>
+      <a class="shot" href="helpdesk/" tabindex="-1" aria-hidden="true">
+        <iframe src="helpdesk/" title="Vista previa de Help Desk Panel" data-title-es="Vista previa de Help Desk Panel" data-title-en="Help Desk Panel preview" loading="lazy" tabindex="-1"></iframe>
+      </a>
+    </article>
+
+    <div class="grid">
+      <article class="card wide">
+        <div class="body">
+          <p class="kind"><b>02</b><span lang="es">Frontend · redes</span><span lang="en">Frontend · networking</span></p>
+          <h3>Network Toolkit</h3>
+          <p>
+            <span lang="es">Catorce herramientas de redes y soporte en el navegador: subredes IPv4 con vista binaria, planificador VLSM, IPv6, consultas DNS por HTTPS, comprobación de SPF, DKIM y DMARC, análisis de cabeceras de correo y generador de contraseñas.</span>
+            <span lang="en">Fourteen networking and support tools in the browser: IPv4 subnets with a binary view, VLSM planner, IPv6, DNS lookups over HTTPS, SPF, DKIM and DMARC checks, email header analysis and a password generator.</span>
+          </p>
+          <p>
+            <span lang="es">JavaScript sin frameworks ni dependencias, en español e inglés, con la lógica separada de la interfaz y cubierta por tests.</span>
+            <span lang="en">JavaScript with no frameworks or dependencies, in Spanish and English, with the logic kept apart from the UI and covered by tests.</span>
+          </p>
+          <div class="tags"><span class="tag-chip">JavaScript</span><span class="tag-chip">HTML</span><span class="tag-chip">CSS</span><span class="tag-chip">TCP/IP</span><span class="tag-chip">DNS</span><span class="tag-chip">Subnetting</span><span class="tag-chip">SPF · DKIM · DMARC</span></div>
+          <div class="links">
+            <a href="network-toolkit/"><span lang="es">Probar la demo →</span><span lang="en">Try the demo →</span></a>
+            <a class="code-link" data-repo="network-toolkit" hidden target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a>
+          </div>
+        </div>
+        <div class="gal">
+          <a href="network-toolkit/"><span class="frame"><img src="img/network-toolkit.jpg" alt="Captura de Network Toolkit, con sus herramientas de redes" data-alt-es="Captura de Network Toolkit, con sus herramientas de redes" data-alt-en="Screenshot of Network Toolkit and its networking tools" width="960" height="600" loading="lazy" decoding="async"></span><span class="cap"><span lang="es">Calculadora de subredes y resto de herramientas</span><span lang="en">Subnet calculator and the other tools</span></span></a>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <div class="body">
+          <p class="kind"><b>03</b><span lang="es">Full-stack · giro 360° con vídeo real y despiece 3D</span><span lang="en">Full-stack · 360° turntable from real video and 3D exploded view</span></p>
+          <h3>Auto Showroom<span class="sub"><span lang="es">Demo ficticia</span><span lang="en">Fictional demo</span></span></h3>
+          <p>
+            <span lang="es">Concesionario ficticio de clásicos, Altamar Motors. La portada enseña el Volkswagen XL Sport (prototipo de 2014), que se gira arrastrando o con las flechas y admite zoom. Al bajar, un recorrido lleva por un concesionario dibujado en código y fotos reales del catálogo hasta el motor, y un botón «Despiece» abre un esquema 3D ilustrativo del motor y la transmisión.</span>
+            <span lang="en">Fictional classic-car dealership, Altamar Motors. The home page shows the Volkswagen XL Sport (a 2014 concept), which you turn by dragging or with the arrow keys and can zoom into. Scrolling down, a tour walks through a dealership drawn in code and real catalogue photos up to the engine, and a “Despiece” (exploded view) button opens an illustrative 3D schematic of the engine and drivetrain.</span>
+          </p>
+          <p>
+            <span lang="es">Catálogo de 63 coches (62 clásicos y el XL Sport) con filtros y búsqueda, configurador con precio en directo, reserva simulada y seguimiento de la entrega en un mapa. Cuentas de cliente y de concesionario, y API con Express y SQLite. El giro son 748 fotogramas de un vídeo real de Thesupermat (CC BY-SA 4.0, Wikimedia Commons), solo redimensionados. Precios y existencias inventados; sin relación con Volkswagen ni otras marcas. Demo sin servidor: los datos se quedan en tu navegador.</span>
+            <span lang="en">Catalogue of 63 cars (62 classics plus the XL Sport) with filters and search, a configurator with a live price, a simulated reservation and delivery tracking on a map. Customer and dealer accounts, and an Express + SQLite API. The turntable is 748 frames of a real video by Thesupermat (CC BY-SA 4.0, Wikimedia Commons), only resized. Prices and stock are invented; no relation to Volkswagen or any other brand. Serverless demo: your data stays in your browser.</span>
+          </p>
+          <div class="tags"><span class="tag-chip">React</span><span class="tag-chip">Canvas 2D</span><span class="tag-chip">Three.js</span><span class="tag-chip">Leaflet</span><span class="tag-chip">Node.js</span><span class="tag-chip">Express</span><span class="tag-chip">SQLite</span></div>
+          <div class="links">
+            <a href="auto-showroom/"><span lang="es">Probar la demo →</span><span lang="en">Try the demo →</span></a>
+            <a class="code-link" data-repo="auto-showroom" hidden target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a>
+          </div>
+        </div>
+        <div class="gal">
+          <a href="auto-showroom/"><span class="frame"><img src="img/auto-showroom.jpg" alt="Volkswagen XL Sport en el expositor con giro 360° de Auto Showroom" data-alt-es="Volkswagen XL Sport en el expositor con giro 360° de Auto Showroom" data-alt-en="Volkswagen XL Sport on the 360° turntable of Auto Showroom" width="960" height="600" loading="lazy" decoding="async"></span><span class="cap"><span lang="es">Volkswagen XL Sport con giro 360° (imágenes: Thesupermat, CC BY-SA 4.0)</span><span lang="en">Volkswagen XL Sport turntable (images: Thesupermat, CC BY-SA 4.0)</span></span></a>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <div class="body">
+          <p class="kind"><b>04</b><span lang="es">Backend · Java</span><span lang="en">Backend · Java</span></p>
+          <h3>IT Asset Inventory</h3>
+          <p>
+            <span lang="es">Inventario de equipos informáticos de oficina con API REST, interfaz web y modo consola, hecho solo con el JDK, sin frameworks. Lleva asignaciones a empleados, garantías, mantenimiento, informes, importación y exportación CSV y un registro de auditoría.</span>
+            <span lang="en">Inventory of office IT equipment with a REST API, a web interface and a command-line mode, built with the JDK only, no frameworks. It tracks assignments to employees, warranties, maintenance, reports, CSV import and export and an audit log.</span>
+          </p>
+          <p>
+            <span lang="es">La demo es de solo lectura, sobre respuestas reales de la API guardadas en un archivo. La empresa y los datos son ficticios. Para guardar cambios hay que arrancar la aplicación Java.</span>
+            <span lang="en">The demo is read-only, on top of real API answers saved to a file. The company and the data are fictional. Saving changes needs the Java app running.</span>
+          </p>
+          <div class="tags"><span class="tag-chip">Java 21</span><span class="tag-chip">Maven</span><span class="tag-chip">JUnit 5</span><span class="tag-chip">REST API</span><span class="tag-chip">HTML · CSS · JS</span></div>
+          <div class="links">
+            <a href="it-asset-inventory/"><span lang="es">Ver la demo (solo lectura) →</span><span lang="en">Open the read-only demo →</span></a>
+            <a class="code-link" data-repo="it-asset-inventory" hidden target="_blank" rel="noopener"><span lang="es">Código y cómo ejecutarlo</span><span lang="en">Code and how to run it</span></a>
+          </div>
+        </div>
+        <div class="gal">
+          <a href="it-asset-inventory/"><span class="frame"><img src="img/dashboard.png" alt="Panel de resumen de IT Asset Inventory" data-alt-es="Panel de resumen de IT Asset Inventory" data-alt-en="IT Asset Inventory summary dashboard" width="1280" height="1180" loading="lazy" decoding="async"></span><span class="cap"><span lang="es">Panel de resumen</span><span lang="en">Dashboard</span></span></a>
+          <a href="it-asset-inventory/#/assets"><span class="frame"><img src="img/assets.png" alt="Lista de equipos de IT Asset Inventory" data-alt-es="Lista de equipos de IT Asset Inventory" data-alt-en="IT Asset Inventory asset list" width="1280" height="900" loading="lazy" decoding="async"></span><span class="cap"><span lang="es">Lista de equipos</span><span lang="en">Asset list</span></span></a>
+          <a href="it-asset-inventory/#/assets/LAP-0001"><span class="frame"><img src="img/asset-detail.png" alt="Ficha de un equipo en IT Asset Inventory" data-alt-es="Ficha de un equipo en IT Asset Inventory" data-alt-en="Asset detail page in IT Asset Inventory" width="1280" height="1000" loading="lazy" decoding="async"></span><span class="cap"><span lang="es">Ficha de un equipo</span><span lang="en">Asset detail</span></span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="booking-desk/" tabindex="-1" aria-hidden="true"><img src="img/booking-desk.jpg" alt="Captura de Booking Desk, reservas de salas y equipos" data-alt-es="Captura de Booking Desk, reservas de salas y equipos" data-alt-en="Screenshot of Booking Desk, room and equipment booking" width="960" height="600" loading="lazy" decoding="async"></a>
+        <div class="body">
+          <p class="kind"><b>05</b><span lang="es">Full-stack · cuentas y roles</span><span lang="en">Full-stack · accounts &amp; roles</span></p>
+          <h3>Booking Desk</h3>
+          <p>
+            <span lang="es">Reservas de salas y equipos para una oficina pequeña: buscar un hueco libre, reservar una vez o cada semana y verlo en un calendario. Inicio de sesión con roles de miembro y administrador, detección de reservas solapadas, estadísticas y registro de auditoría.</span>
+            <span lang="en">Room and equipment booking for a small office: find a free slot, book it once or every week and see it on a calendar. Sign-in with member and admin roles, overlap detection, usage charts and an audit log.</span>
+          </p>
+          <p>
+            <span lang="es">Demo sin servidor: los datos se quedan en tu navegador.</span>
+            <span lang="en">Serverless demo: your data stays in your browser.</span>
+          </p>
+          <div class="tags"><span class="tag-chip">React</span><span class="tag-chip">Node.js</span><span class="tag-chip">Express</span><span class="tag-chip">SQLite</span><span class="tag-chip"><span lang="es">Sesiones y permisos</span><span lang="en">Sessions &amp; permissions</span></span></div>
+          <div class="links">
+            <a href="booking-desk/"><span lang="es">Probar la demo →</span><span lang="en">Try the demo →</span></a>
+            <a class="code-link" data-repo="booking-desk" hidden target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="service-monitor/" tabindex="-1" aria-hidden="true"><img src="img/service-monitor.jpg" alt="Informe HTML de Service Monitor con disponibilidad y latencia" data-alt-es="Informe HTML de Service Monitor con disponibilidad y latencia" data-alt-en="Service Monitor HTML report with uptime and latency" width="960" height="600" loading="lazy" decoding="async"></a>
+        <div class="body">
+          <p class="kind"><b>06</b><span lang="es">Línea de comandos · Python</span><span lang="en">Command line · Python</span></p>
+          <h3>Service Monitor</h3>
+          <p>
+            <span lang="es">Programa de consola que comprueba servicios por HTTP, TCP, DNS, TLS y ping, guarda el historial en SQLite y calcula disponibilidad y latencia. Registra las caídas como incidencias, avisa solo cuando algo cambia de estado y genera un informe HTML.</span>
+            <span lang="en">Command-line tool that checks services over HTTP, TCP, DNS, TLS and ping, keeps the history in SQLite and works out uptime and latency. It records outages as incidents, alerts only when a state changes and builds an HTML report.</span>
+          </p>
+          <p>
+            <span lang="es">El informe de ejemplo sale de una ejecución real de unos 10 minutos contra example.com y un servidor de laboratorio local que se cae a propósito. Solo usa la biblioteca estándar de Python.</span>
+            <span lang="en">The sample report comes from a real run of about 10 minutes against example.com and a local lab server that goes down on purpose. Python standard library only.</span>
+          </p>
+          <div class="tags"><span class="tag-chip">Python</span><span class="tag-chip">SQLite</span><span class="tag-chip">HTTP</span><span class="tag-chip">DNS</span><span class="tag-chip">TLS</span></div>
+          <div class="links">
+            <a href="service-monitor/"><span lang="es">Ver un informe de ejemplo →</span><span lang="en">See a sample report →</span></a>
+            <a class="code-link" data-repo="service-monitor" hidden target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <div class="body">
+          <p class="kind"><b>07</b><span lang="es">Frontend · web corporativa</span><span lang="en">Frontend · corporate website</span></p>
+          <h3>Faroluz IT<span class="sub"><span lang="es">Empresa ficticia</span><span lang="en">Fictional company</span></span></h3>
+          <p>
+            <span lang="es">Web de varias páginas para una empresa inventada de servicios IT. HTML semántico, CSS moderno y JavaScript sin frameworks: español e inglés, tema claro y oscuro, pestañas y acordeón accesibles con teclado y un formulario con validación. La empresa, sus clientes y sus cifras son inventados; el formulario no envía nada.</span>
+            <span lang="en">Multi-page website for an invented IT services company. Semantic HTML, modern CSS and JavaScript with no frameworks: Spanish and English, light and dark theme, keyboard-accessible tabs and accordion, and a validated form. The company, its clients and its figures are invented; the form does not send anything.</span>
+          </p>
+          <div class="tags"><span class="tag-chip">HTML</span><span class="tag-chip">CSS</span><span class="tag-chip">JavaScript</span><span class="tag-chip"><span lang="es">Accesibilidad</span><span lang="en">Accessibility</span></span></div>
+          <div class="links">
+            <a href="corporate-site/"><span lang="es">Ver la web →</span><span lang="en">Open the site →</span></a>
+            <a class="code-link" data-repo="corporate-site" hidden target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a>
+          </div>
+        </div>
+        <div class="gal">
+          <a href="corporate-site/"><span class="frame"><img src="img/corporate-site.jpg" alt="Captura de la web de Faroluz IT, empresa ficticia de servicios IT" data-alt-es="Captura de la web de Faroluz IT, empresa ficticia de servicios IT" data-alt-en="Screenshot of the Faroluz IT website, a fictional IT services company" width="960" height="600" loading="lazy" decoding="async"></span><span class="cap"><span lang="es">Portada de la web de Faroluz IT</span><span lang="en">Faroluz IT home page</span></span></a>
+        </div>
+      </article>
+
+      <article class="card extra">
+        <div class="body">
+          <div class="txt">
+            <p class="kind"><span lang="es">Además</span><span lang="en">Also</span></p>
+            <h3><span lang="es">Web personal y CV</span><span lang="en">Personal site &amp; CV</span></h3>
+            <p>
+              <span lang="es">Mi página de presentación: una sola página en HTML, CSS y JavaScript, sin librerías, con animaciones al hacer scroll y adaptada a móvil.</span>
+              <span lang="en">My landing page: a single page in HTML, CSS and JavaScript, no libraries, with scroll animations and a mobile layout.</span>
+            </p>
+            <div class="tags"><span class="tag-chip">HTML</span><span class="tag-chip">CSS</span><span class="tag-chip">JavaScript</span></div>
+          </div>
+          <div class="links">
+            <a href="https://rubenta03.github.io/"><span lang="es">Ver la web →</span><span lang="en">Open the site →</span></a>
+            <a class="code-link" data-repo="RubenTA03.github.io" hidden target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow"><span lang="es">Conocimientos</span><span lang="en">Skills</span></p>
+    <h2><span lang="es">Programo y entiendo <em>lo que hay debajo.</em></span><span lang="en">I code and understand <em>what runs underneath.</em></span></h2>
+    <div class="cols">
+      <div>
+        <h3><span lang="es">Lenguajes</span><span lang="en">Languages</span></h3>
+        <p>Java · JavaScript · Python</p>
+        <p>HTML · CSS</p>
+        <p>SQL · SQLite</p>
+      </div>
+      <div>
+        <h3><span lang="es">Frameworks y herramientas</span><span lang="en">Frameworks &amp; tools</span></h3>
+        <p>React · Node.js · Express</p>
+        <p>Git · Maven</p>
+        <p><span lang="es">APIs REST</span><span lang="en">REST APIs</span></p>
+      </div>
+      <div>
+        <h3><span lang="es">Redes</span><span lang="en">Networking</span></h3>
+        <p>TCP/IP · DNS</p>
+        <p><span lang="es">Subnetting y VLSM · IPv6</span><span lang="en">Subnetting &amp; VLSM · IPv6</span></p>
+        <p><span lang="es">Redes LAN y Wi-Fi</span><span lang="en">LAN and Wi-Fi networks</span></p>
+      </div>
+      <div>
+        <h3><span lang="es">Calidad y seguridad</span><span lang="en">Quality &amp; security</span></h3>
+        <p><span lang="es">Tests automáticos</span><span lang="en">Automated testing</span> <span>· node:test · JUnit 5 · unittest</span></p>
+        <p><span lang="es">Seguridad web básica: validación, cabeceras, CSRF, contraseñas con hash</span><span lang="en">Web security basics: validation, headers, CSRF, password hashing</span></p>
+        <p><span lang="es">Accesibilidad web</span><span lang="en">Web accessibility</span></p>
+      </div>
+      <div>
+        <h3><span lang="es">Sistemas</span><span lang="en">Systems</span></h3>
+        <p>Windows 10/11 · Windows Server</p>
+        <p>Linux · Ubuntu Server</p>
+        <p>Active Directory</p>
+      </div>
+      <div>
+        <h3><span lang="es">Formación</span><span lang="en">Education</span></h3>
+        <p><span lang="es">Grado Medio en Sistemas Microinformáticos y Redes</span><span lang="en">Vocational diploma in IT Systems and Networks (SMR, Spain)</span> <span>· 2022 – 2024</span></p>
+        <p><span lang="es">Grado Superior en DAW (cursando, a distancia)</span><span lang="en">Higher diploma in Web Application Development (DAW, in progress, distance)</span></p>
+        <p><span lang="es">Español nativo · inglés fluido</span><span lang="en">Native Spanish · fluent English</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2><span lang="es">¿Hablamos?</span><span lang="en">Let's talk.</span></h2>
+    <p class="contact-line"><span lang="es">¿Buscas a alguien para soporte IT o desarrollo web, o necesitas ayuda con tu web o tu informática? Escríbeme y te respondo.</span><span lang="en">Looking for someone for IT support or web development, or need a hand with your website or IT? Email me and I'll get back to you.</span></p>
+    <div class="cta">
+      <button class="btn primary js-mail" type="button" data-a="10rellihcabnebur" data-b="moc.liamg"><span lang="es">Escribirme</span><span lang="en">Email me</span></button>
+      <a class="btn ghost" href="https://github.com/RubenTA03" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>Rubén Tercero Alcázar · Ciudad Real</footer>
+
+<script>
+  // ===== CONFIG DE REPOSITORIOS =====
+  // Los repos aún NO existen. Cuando estén publicados, cambiar REPOS_PUBLISHED a true.
+  // (Los botones «Código» siguen ocultos mientras sea false.)
+  const REPOS_PUBLISHED = false;
+  const REPO_BASE = 'https://github.com/RubenTA03/';
+  // Repos previstos: helpdesk-panel, network-toolkit, auto-showroom, it-asset-inventory,
+  // booking-desk, service-monitor, corporate-site, RubenTA03.github.io
+  document.querySelectorAll('.code-link[data-repo]').forEach((a) => {
+    if (REPOS_PUBLISHED) { a.href = REPO_BASE + a.dataset.repo; a.hidden = false; }
+  });
+
+  const META = {
+    es: { title: 'Rubén Tercero · Portfolio', desc: 'Portfolio de Rubén Tercero Alcázar: proyectos de práctica con React, Node.js, Java, Python y JavaScript. Demos que funcionan en el navegador con datos ficticios.' },
+    en: { title: 'Rubén Tercero · Portfolio', desc: 'Portfolio of Rubén Tercero Alcázar: practice projects with React, Node.js, Java, Python and JavaScript. Demos run in the browser with fictional data.' }
+  };
+  // Idioma: el guardado; si no hay, el del navegador.
+  const html = document.documentElement;
+  const setLang = (lang) => {
+    html.dataset.lang = lang; html.lang = lang; localStorage.setItem('lang', lang);
+    const K = lang === 'es' ? 'Es' : 'En';
+    document.querySelectorAll('[data-alt-es]').forEach((i) => i.setAttribute('alt', i.dataset['alt' + K]));
+    document.querySelectorAll('[data-title-es]').forEach((i) => i.setAttribute('title', i.dataset['title' + K]));
+    document.title = META[lang].title;
+    document.querySelector('meta[name="description"]').setAttribute('content', META[lang].desc);
+    document.querySelectorAll('[data-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
+  };
+  setLang(localStorage.getItem('lang') || (navigator.language.startsWith('es') ? 'es' : 'en'));
+  document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.set)));
+
+  // La vista previa del proyecto se encoge para caber en su hueco.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rv = document.querySelectorAll('.feature, .card, .cols > div, .tiles');
+  if (!calm && 'IntersectionObserver' in window) {
+    html.classList.add('js');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+    rv.forEach((el) => { el.classList.add('rv'); io.observe(el); });
+  }
+  const shot = document.querySelector('.shot');
+  const fit = () => shot.style.setProperty('--k', shot.clientWidth / 1000);
+  fit(); addEventListener('resize', fit);
+</script>
+<script>
+  (function () {
+    var b = document.querySelector('.fold-btn'), box = document.getElementById('contacto-box');
+    if (b && box) b.addEventListener('click', function () { var o = box.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hero = document.querySelector('.hero'), cx = 78, cy = 34, tx = 78, ty = 34, raf = 0;
+    function paso() { cx += (tx - cx) * .12; cy += (ty - cy) * .12; hero.style.setProperty('--hx', cx.toFixed(2) + '%'); hero.style.setProperty('--hy', cy.toFixed(2) + '%');
+      raf = (Math.abs(tx - cx) + Math.abs(ty - cy) > .05) ? requestAnimationFrame(paso) : 0; }
+    function ir(x, y) { tx = x; ty = y; if (quieto) { cx = x; cy = y; } if (!raf) raf = requestAnimationFrame(paso); }
+    if (hero) {
+      hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); ir((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); });
+      hero.addEventListener('pointerleave', function () { ir(78, 34); });
+    }
+    document.addEventListener('pointermove', function (e) {
+      var el = e.target.closest && e.target.closest('.card, .feature, .cols > div, .tile'); if (!el) return;
+      var r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  })();
+</script>
+<script>
+  /* el correo no está escrito en la página: se monta al pulsar, para que no lo recojan los robots de spam */
+  document.querySelectorAll('.js-mail').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var r = function (t) { return t.split('').reverse().join(''); };
+      location.href = 'mai' + 'lto:' + r(b.getAttribute('data-a')) + String.fromCharCode(64) + r(b.getAttribute('data-b'));
+    });
+  });
+</script>
+</body>
+</html>
