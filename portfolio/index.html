@@ -10,7 +10,10 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://rubenta03.github.io/portfolio/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://rubenta03.github.io/portfolio/img/helpdesk-panel.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://rubenta03.github.io/portfolio/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
@@ -189,8 +192,97 @@
   .fold-list a { color: var(--accent); font-weight: 700; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
   @media (prefers-reduced-motion: reduce) { body::before { animation: none; } .card, .feature, .cols > div, .tile, .tile img, .fold-box, .fold-list li, .fold-btn i { transition: none; } .tile:hover, .tile:hover img { transform: none; } }
 </style>
+
+<style>
+  /* ===== retoque 23/12 (v2): sin halos, con movimiento propio ===== */
+  body::before, .hero::before, .card::after, .feature::after, .cols > div::after, .tile::after { content: none; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  html { scrollbar-color: #3a3732 var(--bg); }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; z-index: 10; }
+  .skip:focus { top: 12px; }
+  .bar a { display: inline-flex; align-items: center; min-height: 44px; }
+  .js .rv, .js .rv.in { opacity: 1; transform: none; }
+  .eyebrow { letter-spacing: 0; text-transform: none; font-size: 15px; font-weight: 500; color: var(--muted); }
+
+  /* portada: montaje con capturas de varios proyectos */
+  .hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+  .hero .lead { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 80px); }
+  .stack { position: relative; aspect-ratio: 1 / .86; --p: 0; }
+  .hs { position: absolute; display: block; text-decoration: none; border: 1px solid #3a3732; border-radius: 10px; overflow: hidden; background: #0f1117;
+        box-shadow: 0 28px 50px -22px rgba(0,0,0,.85), 0 2px 0 rgba(255,255,255,.04) inset;
+        translate: 0 calc(var(--p) * var(--v) * 1px); rotate: var(--r);
+        transition: scale .45s cubic-bezier(.16,1,.3,1), rotate .45s cubic-bezier(.16,1,.3,1), border-color .3s ease;
+        animation: sube .9s cubic-bezier(.16,1,.3,1) backwards; animation-delay: var(--d); }
+  .hs img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+  .hs span { position: absolute; left: 8px; bottom: 8px; background: rgba(18,17,16,.92); color: var(--ink); font-family: var(--display); font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 6px; }
+  .hs:hover, .hs:focus-visible { scale: 1.05; rotate: 0deg; z-index: 5; border-color: var(--accent); }
+  .hs:hover span, .hs:focus-visible span { background: var(--accent); color: var(--accent-ink); }
+  .hs1 { left: 0; top: 0; width: 60%; --r: -2.2deg; --v: -70; --d: .05s; z-index: 1; }
+  .hs2 { left: 44%; top: 15%; width: 56%; --r: 1.6deg; --v: -130; --d: .17s; z-index: 2; }
+  .hs2 span { left: auto; right: 8px; bottom: auto; top: 8px; }
+  .hs3 { left: 5%; top: 45%; width: 54%; --r: 1.2deg; --v: -40; --d: .29s; z-index: 3; }
+  .hs4 { left: 49%; top: 58%; width: 47%; --r: -1.8deg; --v: -105; --d: .41s; z-index: 4; }
+  @keyframes sube { from { opacity: 0; transform: translateY(70px) scale(.94); } }
+  .hero-text > * { animation: entra .8s cubic-bezier(.16,1,.3,1) backwards; }
+  .hero-text > :nth-child(2) { animation-delay: .08s; } .hero-text > :nth-child(3) { animation-delay: .16s; } .hero-text > :nth-child(4) { animation-delay: .24s; }
+  @keyframes entra { from { opacity: 0; transform: translateY(22px); } }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .stack { margin-top: 8px; } }
+
+  /* botones y selector */
+  .btn, .fold-btn { border-radius: 10px; }
+  .btn { transition: transform .3s cubic-bezier(.16,1,.3,1), background .2s ease, border-color .2s ease; }
+  .btn.primary:hover { background: #ffd62e; }
+  .btn.ghost:hover, .fold-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .langs, .langs button { border-radius: 8px; }
+  .note { border-left: 0; padding-left: 0; color: var(--muted); }
+
+  /* proyectos: texto libre y capturas sobre un panel con fondo */
+  .feature, .card, .card.extra { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; overflow: visible; box-shadow: none; }
+  .feature:hover, .card:hover, .cols > div:hover { border-color: var(--line); box-shadow: none; }
+  .feature { margin-top: 44px; gap: clamp(24px, 4vw, 56px); padding-top: 40px; align-items: start; }
+  .feature .text, .card .body { padding: 0; }
+  .grid { gap: 64px clamp(24px, 4vw, 56px); margin-top: 64px; }
+  .card.wide { gap: clamp(24px, 4vw, 56px); padding-top: 40px; align-items: start; }
+  .card:not(.wide) { padding-top: 40px; }
+  .card:not(.wide) .body { padding-top: 22px; }
+  .feature p, .card p { max-width: 68ch; }
+  .kind { letter-spacing: 0; text-transform: none; font-size: 14px; margin-bottom: 6px; color: var(--accent); }
+  .kind b { display: none; }
+  .feature h3, .card h3 { font-size: clamp(24px, 2.6vw, 30px); }
+  .gal { border-left: 0; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: clamp(12px, 1.6vw, 20px); align-content: start; }
+  .gal a, .thumb { border: 1px solid #34312d; border-radius: 8px; box-shadow: 0 18px 34px -20px rgba(0,0,0,.9);
+        transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s cubic-bezier(.16,1,.3,1), border-color .3s ease, clip-path .9s cubic-bezier(.16,1,.3,1); }
+  .gal a:hover, .thumb:hover { transform: translateY(-6px); box-shadow: 0 34px 46px -22px rgba(0,0,0,.95); border-color: #6b665d; }
+  .gal a:hover .cap { color: var(--accent); }
+  /* las capturas se descubren de izquierda a derecha al llegar a ellas */
+  .mov .gal a, .mov .thumb { clip-path: inset(0 100% 0 0 round 8px); }
+  .mov .gal a.vis, .mov .thumb.vis { clip-path: inset(0 0 0 0 round 8px); }
+  .mov .gal a:nth-child(2) { transition-delay: .1s; } .mov .gal a:nth-child(3) { transition-delay: .2s; }
+  .links a span::after { content: ""; }
+  .links a { transition: gap .3s ease, color .2s ease; }
+  .links a:hover { color: #ffe27a; }
+  /* tecnologías en una línea de texto */
+  .tags { gap: 0; margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .tag-chip { border: 0; border-radius: 0; padding: 0; font-size: 14px; }
+  .tag-chip + .tag-chip::before { content: "·"; margin: 0 8px; color: #6b665d; }
+  @media (max-width: 860px) { .gal { border-top: 1px solid var(--line); } }
+
+  /* conocimientos */
+  .cols { gap: 36px 48px; }
+  .cols > div { background: transparent; border: 0; border-top: 2px solid var(--line); border-radius: 0; padding: 18px 0 0; transition: border-color .4s ease; }
+  .cols > div:hover { border-color: var(--accent); }
+  .cols h3 { letter-spacing: 0; text-transform: none; font-size: 17px; color: var(--ink); font-weight: 700; }
+  .fold-list { border-radius: 10px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hs, .hero-text > * { animation: none; } .hs { translate: none; transition: none; }
+    .gal a, .thumb { transition: none; } .gal a:hover, .thumb:hover { transform: none; }
+  }
+</style>
 </head>
 <body>
+<a class="skip" href="#proyectos"><span lang="es">Saltar a los proyectos</span><span lang="en">Skip to projects</span></a>
 
 <div class="wrap">
   <nav class="bar">
@@ -201,7 +293,8 @@
   </nav>
 
   <header class="hero">
-    <p class="eyebrow"><span lang="es">Portfolio · Desarrollo web y soporte IT</span><span lang="en">Portfolio · Web development &amp; IT support</span></p>
+    <div class="hero-text">
+    <p class="lead"><span lang="es">Portfolio · Desarrollo web y soporte IT</span><span lang="en">Portfolio · Web development &amp; IT support</span></p>
     <h1>Rubén Tercero<br><span><span lang="es">Proyectos</span><span lang="en">Projects</span></span></h1>
     <p class="tag">
       <span lang="es">Técnico de sistemas que programa. Aquí están las cosas que construyo: se pueden probar en el navegador.</span>
@@ -212,12 +305,19 @@
       <a class="btn ghost" href="https://github.com/RubenTA03" target="_blank" rel="noopener">GitHub</a>
       <button class="btn ghost js-mail" type="button" data-a="10rellihcabnebur" data-b="moc.liamg"><span lang="es">Escribirme</span><span lang="en">Email me</span></button>
     </div>
+    </div>
+    <div class="stack">
+      <a class="hs hs1" href="hotel-tour/"><img src="img/hotel-tour.jpg" alt="" width="960" height="600" decoding="async"><span>Hotel Salnera</span></a>
+      <a class="hs hs2" href="auto-showroom/"><img src="img/auto-showroom.jpg" alt="" width="960" height="600" decoding="async"><span>Auto Showroom</span></a>
+      <a class="hs hs3" href="booking-desk/"><img src="img/booking-desk.jpg" alt="" width="960" height="600" decoding="async"><span>Booking Desk</span></a>
+      <a class="hs hs4" href="corporate-site/"><img src="img/corporate-site.jpg" alt="" width="960" height="600" decoding="async"><span>Faroluz IT</span></a>
+    </div>
   </header>
 </div>
 
+<main>
 <section id="proyectos">
   <div class="wrap">
-    <p class="eyebrow"><span lang="es">Proyectos</span><span lang="en">Projects</span></p>
     <h2><span lang="es">Hechos para <em>usarse.</em></span><span lang="en">Built to be <em>used.</em></span></h2>
     <p class="intro">
       <span lang="es">Proyectos personales de práctica, hechos para aprender y para enseñar cómo trabajo. Cada uno tiene pruebas automáticas y un README que explica cómo funciona y cómo ejecutarlo. Todos los datos de las demos son inventados.</span>
@@ -227,18 +327,6 @@
       <span lang="es">Las demos funcionan en el navegador con datos ficticios. Los proyectos los he construido con ayuda de IA (Claude Code) como práctica.</span>
       <span lang="en">The demos run in the browser with fictional data. I built these projects with AI assistance (Claude Code) as practice.</span>
     </p>
-
-    <div class="tiles">
-      <a class="tile" href="helpdesk/"><span class="pic"><img src="img/helpdesk-panel.png" alt="" loading="lazy"></span><span class="cap"><b>Help Desk Panel</b><small>React · Node.js</small></span></a>
-      <a class="tile" href="network-toolkit/"><span class="pic"><img src="img/network-toolkit.jpg" alt="" loading="lazy"></span><span class="cap"><b>Network Toolkit</b><small>JavaScript</small></span></a>
-      <a class="tile" href="auto-showroom/"><span class="pic"><img src="img/auto-showroom.jpg" alt="" loading="lazy"></span><span class="cap"><b>Auto Showroom</b><small>React · Express</small></span></a>
-      <a class="tile" href="it-asset-inventory/"><span class="pic"><img src="img/dashboard.png" alt="" loading="lazy"></span><span class="cap"><b>IT Asset Inventory</b><small>Java · Maven</small></span></a>
-      <a class="tile" href="service-monitor/"><span class="pic"><img src="img/service-monitor.jpg" alt="" loading="lazy"></span><span class="cap"><b>Service Monitor</b><small>Python · SQLite</small></span></a>
-      <a class="tile" href="booking-desk/"><span class="pic"><img src="img/booking-desk.jpg" alt="" loading="lazy"></span><span class="cap"><b>Booking Desk</b><small>React · Node.js</small></span></a>
-      <a class="tile" href="corporate-site/"><span class="pic"><img src="img/corporate-site.jpg" alt="" loading="lazy"></span><span class="cap"><b>Corporate Site</b><small>HTML · CSS · JS</small></span></a>
-      <a class="tile" href="hotel-tour/"><span class="pic"><img src="img/hotel-tour.jpg" alt="" loading="lazy"></span><span class="cap"><b>Hotel Salnera</b><small>JavaScript · Blender</small></span></a>
-      <a class="tile" href="https://rubenta03.github.io/"><span class="cap" style="margin:auto 0;padding:22px 18px"><b style="font-size:20px"><span lang="es">Web personal →</span><span lang="en">Personal site →</span></b><small>HTML · CSS · JS</small></span></a>
-    </div>
 
     <article class="feature">
       <div class="text">
@@ -497,6 +585,7 @@
   </div>
 </section>
 
+</main>
 <footer>Rubén Tercero Alcázar · Ciudad Real</footer>
 
 <script>
@@ -566,6 +655,25 @@
       location.href = 'mai' + 'lto:' + r(b.getAttribute('data-a')) + String.fromCharCode(64) + r(b.getAttribute('data-b'));
     });
   });
+</script>
+
+<script>
+  /* retoque: el montaje de la portada se desplaza al bajar y las capturas se descubren al llegar */
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var st = document.querySelector('.stack');
+    var caps = [].slice.call(document.querySelectorAll('.gal a, .thumb'));
+    document.documentElement.classList.add('mov');
+    function paso() {
+      if (st) st.style.setProperty('--p', Math.min(1, scrollY / innerHeight).toFixed(3));
+      caps = caps.filter(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < innerHeight * .88 && r.bottom > 0) { el.classList.add('vis'); return false; }
+        return true;
+      });
+    }
+    addEventListener('scroll', paso, { passive: true }); addEventListener('resize', paso); addEventListener('load', paso); paso();
+  })();
 </script>
 </body>
 </html>
