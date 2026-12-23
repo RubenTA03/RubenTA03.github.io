@@ -160,7 +160,7 @@
   @media (max-width: 560px) { .cols { grid-template-columns: 1fr; } }
   .js .card.rv, .js .feature.rv, .js .cols > div.rv { transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease; }
   /* índice rápido: cuatro por fila */
-  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
   .tile { display: flex; flex-direction: column; background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--ink); }
   .tile:hover { transform: translateY(-4px); }
   .tile .pic { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0f1117; border-bottom: 1px solid var(--line); }
@@ -169,7 +169,7 @@
   .tile .cap { padding: 12px 14px 14px; }
   .tile b { display: block; font-family: var(--display); font-size: 15px; font-weight: 700; }
   .tile small { display: block; margin-top: 3px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile:last-child { grid-column: 1 / -1; } }
   /* desplegable de contacto */
   .fold { margin-top: 22px; max-width: 520px; }
   .fold-btn { font: inherit; font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: border-color .3s ease, color .3s ease; }
@@ -236,6 +236,7 @@
       <a class="tile" href="service-monitor/"><span class="pic"><img src="img/service-monitor.jpg" alt="" loading="lazy"></span><span class="cap"><b>Service Monitor</b><small>Python · SQLite</small></span></a>
       <a class="tile" href="booking-desk/"><span class="pic"><img src="img/booking-desk.jpg" alt="" loading="lazy"></span><span class="cap"><b>Booking Desk</b><small>React · Node.js</small></span></a>
       <a class="tile" href="corporate-site/"><span class="pic"><img src="img/corporate-site.jpg" alt="" loading="lazy"></span><span class="cap"><b>Corporate Site</b><small>HTML · CSS · JS</small></span></a>
+      <a class="tile" href="hotel-tour/"><span class="pic"><img src="img/hotel-tour.jpg" alt="" loading="lazy"></span><span class="cap"><b>Hotel Salnera</b><small>JavaScript · Blender</small></span></a>
       <a class="tile" href="https://rubenta03.github.io/"><span class="cap" style="margin:auto 0;padding:22px 18px"><b style="font-size:20px"><span lang="es">Web personal →</span><span lang="en">Personal site →</span></b><small>HTML · CSS · JS</small></span></a>
     </div>
 
@@ -396,6 +397,29 @@
         </div>
       </article>
 
+      <article class="card wide">
+        <div class="body">
+          <p class="kind"><b>08</b><span lang="es">Frontend · recorridos 3D con el scroll</span><span lang="en">Frontend · scroll-driven 3D walkthroughs</span></p>
+          <h3>Hotel Salnera<span class="sub"><span lang="es">Hotel ficticio</span><span lang="en">Fictional hotel</span></span></h3>
+          <p>
+            <span lang="es">Web de un hotel inventado que se recorre antes de reservar. Se elige planta en la foto del edificio, se ve el plano y se pasea por cuatro tipos de habitación, la recepción, el restaurante, la piscina, el gimnasio y el spa: al mover el scroll, la cámara avanza como sobre un raíl.</span>
+            <span lang="en">Website for an invented hotel you walk through before booking. Pick a floor on the photo of the building, see its plan and walk through four room types, the reception, restaurant, pool, gym and spa: as you scroll, the camera moves as if on a rail.</span>
+          </p>
+          <p>
+            <span lang="es">Los nueve recorridos son recreaciones 3D hechas por código (Python y Blender) y se cargan poco a poco en un canvas. La web es JavaScript sin frameworks ni dependencias, en español e inglés, con 63 tests. Precios, opiniones y ocupación inventados; las reservas de prueba se quedan en tu navegador.</span>
+            <span lang="en">The nine walkthroughs are 3D recreations made with code (Python and Blender), loaded little by little on a canvas. The site is JavaScript with no frameworks or dependencies, in Spanish and English, with 63 tests. Prices, reviews and occupancy are invented; test bookings stay in your browser.</span>
+          </p>
+          <div class="tags"><span class="tag-chip">JavaScript</span><span class="tag-chip">HTML</span><span class="tag-chip">CSS</span><span class="tag-chip">Canvas 2D</span><span class="tag-chip">SVG</span><span class="tag-chip">Python</span><span class="tag-chip">Blender</span></div>
+          <div class="links">
+            <a href="hotel-tour/"><span lang="es">Pasear por el hotel →</span><span lang="en">Walk through the hotel →</span></a>
+            <a class="code-link" data-repo="hotel-tour" hidden target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a>
+          </div>
+        </div>
+        <div class="gal">
+          <a href="hotel-tour/"><span class="frame"><img src="img/hotel-tour.jpg" alt="Recorrido 3D por la piscina de Hotel Salnera" data-alt-es="Recorrido 3D por la piscina de Hotel Salnera" data-alt-en="3D walkthrough of the pool at Hotel Salnera" width="960" height="600" loading="lazy" decoding="async"></span><span class="cap"><span lang="es">Recorrido por la piscina (recreación 3D)</span><span lang="en">Pool walkthrough (3D rendering)</span></span></a>
+        </div>
+      </article>
+
       <article class="card extra">
         <div class="body">
           <div class="txt">
@@ -477,12 +501,12 @@
 
 <script>
   // ===== CONFIG DE REPOSITORIOS =====
-  // Los 7 repos son públicos desde el 12/12/2026.
+  // Los 7 primeros repos son públicos desde el 12/12/2026; hotel-tour, desde el 23/12/2026.
   // (Los botones «Código» siguen ocultos mientras sea false.)
   const REPOS_PUBLISHED = true;
   const REPO_BASE = 'https://github.com/RubenTA03/';
   // Repos previstos: helpdesk-panel, network-toolkit, auto-showroom, it-asset-inventory,
-  // booking-desk, service-monitor, corporate-site, RubenTA03.github.io
+  // booking-desk, service-monitor, corporate-site, hotel-tour, RubenTA03.github.io
   document.querySelectorAll('.code-link[data-repo]').forEach((a) => {
     if (REPOS_PUBLISHED) { a.href = REPO_BASE + a.dataset.repo; a.hidden = false; }
   });
